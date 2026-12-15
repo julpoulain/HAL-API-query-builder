@@ -217,7 +217,6 @@ const FIELDS = [
   { name: "version_i", label: "Nombre de versions", type: "_i" },
   { name: "fulltext_t", label: "Contenu du PDF", type: "_t" }
 ];
-  
 
 // Champs disponibles pour les facettes (on peut en ajouter d'autres ici)
 const FACET_FIELD_SUGGESTIONS = [
