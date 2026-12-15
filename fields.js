@@ -216,7 +216,8 @@ const FIELDS = [
     { value: "istex", label: "Istex" },
     { value: "arxiv", label: "Arxiv" },
   ] },
-  { name: "openAccess_bool",       label: "Accès Ouvert", type: "_bool"     },  
+  { name: "openAccess_bool",       label: "Accès Ouvert", type: "_bool"     },
+  { name: "fulltext_t", label: "Contenu du PDF", type: "_t" },
   
 ];
   
