@@ -215,6 +215,7 @@ const FIELDS = [
   { name: "submittedDate_tdate", label: "Date de dépôt", type: "_tdate" },
   { name: "abstract_t", label: "Résumé", type: "_t" },
   { name: "version_i", label: "Nombre de versions", type: "_i" },
+  { name: "fulltext_t", label: "Contenu du PDF", type: "_t" }
 ];
   
 
