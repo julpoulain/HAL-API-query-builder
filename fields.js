@@ -55,7 +55,6 @@ const FIELDS = [
     { value: "THESE", label: "Thèse" },
     { value: "MEM", label: "Mémoire" },
     { value: "UNDEFINED", label: "Working Paper" },
-    { value: "COUV", label: "Chapitre d'ouvrage" },
     { value: "IMG", label: "Image" },
     { value: "POSTER", label: "Poster" },
     { value: "REPORT", label: "Rapport" },

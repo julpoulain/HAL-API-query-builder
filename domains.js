@@ -13,7 +13,7 @@ const DOMAIN_TREE = {
     "chim.mate": { label: "Matériaux", children: {} },
     "chim.poly": { label: "Polymères", children: {} },
     "chim.radio": { label: "Radiochimie", children: {} },
-    "chim.theo": { label: "ou physique", children: {} },
+    "chim.theo": { label: "Chimie théorique et/ou physique", children: {} },
   }},
   "info": { label: "Informatique [cs]", children: {
     "info.info-ds": { label: "Algorithme et structure de données [cs.DS]", children: {} },
