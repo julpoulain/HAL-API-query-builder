@@ -443,26 +443,21 @@ function resetAll() {
   qText        = ""; qScope = "all";
   fqGroups     = [];
   domainFilter = { l0: "", l1: "", l2: "" };
-  displayState = { flMode: "default", flPicked: [], rows: "30", countOnly: false, start: "0", wt: "json", indent: true, sortField: "", sortDir: "desc", facetFields: [], facetSort: "", facetLimit: "", facetPivots: [] };
+  displayState = { flMode: "count", flPicked: [], rows: "0", countOnly: true, start: "0", wt: "json", indent: true, sortField: "", sortDir: "desc", facetFields: [], facetSort: "", facetLimit: "", facetPivots: [] };
   docId        = "";
 
   document.getElementById("mode-search").checked   = true;
   document.getElementById("q-text-input").value    = "";
   document.getElementById("q-scope-select").value  = "all";
-  document.getElementById("rows-input").value      = "30";
-  document.getElementById("rows-input").disabled   = false;
   document.getElementById("start-input").value     = "0";
   document.getElementById("wt-select").value       = "json";
   document.getElementById("indent-check").checked  = true;
-  document.getElementById("sort-field").value      = "";
   document.getElementById("sort-dir").value        = "desc";
   document.getElementById("doc-id-input").value    = "";
-  document.getElementById("facet-fields-list").innerHTML = "";
   document.getElementById("facet-sort").value      = "";
   document.getElementById("facet-limit").value     = "";
   render();
 }
-
 // ─── Utilitaires DOM ──────────────────────────────────────────────────────────
 
 function makeBadge(label, code) {
