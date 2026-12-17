@@ -221,18 +221,6 @@ const FIELDS = [
 ];
   
 
-// Champs disponibles pour les facettes (on peut en ajouter d'autres ici)
-const FACET_FIELD_SUGGESTIONS = [
-  "authFullName_s",
-  "collection_t",
-  "docType_s",
-  "primaryDomain_s",
-  "publicationDateY_i",
-  "submitType_s",
-  "language_s",
-  "journalTitle_s",
-];
-
 function getField(name) {
   return FIELDS.find(f => f.name === name);
 }

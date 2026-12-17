@@ -22,9 +22,6 @@ let qScope = "all"; // "all" | "title_s" | "abstract_s" | "keyword_s"
 // Bloc 2 — Périmètre (fq)
 let fqGroups = [];
 
-// Filtre domaine disciplinaire
-let domainFilter = { l0: "", l1: "", l2: "" };
-
 // Bloc 3 — Affichage
 let displayState = {
   flMode:      "count", // "default" | "all" | "pick"
@@ -442,7 +439,6 @@ function resetAll() {
   appMode      = "search";
   qText        = ""; qScope = "all";
   fqGroups     = [];
-  domainFilter = { l0: "", l1: "", l2: "" };
   displayState = { flMode: "count", flPicked: [], rows: "0", countOnly: true, start: "0", wt: "json", indent: true, sortField: "", sortDir: "desc", facetFields: [], facetSort: "", facetLimit: "", facetPivots: [] };
   docId        = "";
 

@@ -92,7 +92,7 @@ function serializeFreetextQ(text, fieldScope) {
 
 // ─── Construction de l'URL complète ──────────────────────────────────────────
 
-function buildHALUrl(baseUrl, qText, qScope, fqGroups, params, facets, domainFqStr) {
+function buildHALUrl(baseUrl, qText, qScope, fqGroups, params, facets,) {
   const parts = [];
 
   parts.push(`q=${encodeURIComponent(serializeFreetextQ(qText, qScope))}`);
@@ -101,7 +101,6 @@ function buildHALUrl(baseUrl, qText, qScope, fqGroups, params, facets, domainFqS
     const fq = serializeNode(fqGroup).trim();
     if (fq) parts.push(`fq=${encodeURIComponent(fq)}`);
   });
-  if (domainFqStr) parts.push(`fq=${encodeURIComponent(domainFqStr)}`);
 
   if (params.rows !== "" && params.rows !== undefined) parts.push(`rows=${params.rows}`);
   if (params.wt)     parts.push(`wt=${params.wt}`);
