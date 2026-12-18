@@ -139,10 +139,10 @@ if (activeFacets.length > 0 || activePivots.length > 0) {
   return `${base}/?${parts.join("&")}`;
 }
 
-function buildHALUrlReadable(baseUrl, qText, qScope, fqGroups, params, facets, domainFqStr) {
+function buildHALUrlReadable(baseUrl, qText, qOpts, fqGroups, params, facets, domainFqStr) {
   const parts = [];
 
-  parts.push(`q=${serializeFreetextQ(qText, qScope)}`);
+  parts.push(`q=${serializeFreetextQ(qText, qOpts.scopes, qOpts.mode)}`);
 
   fqGroups.forEach(fqGroup => {
     const fq = serializeNode(fqGroup).trim();
