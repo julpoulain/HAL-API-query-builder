@@ -56,14 +56,20 @@
       <div class="block-body">
         <div class="q-search-row">
           <input id="q-text-input" class="q-text-input" type="text" placeholder="Ex : machine learning, climat, Dupont…" spellcheck="false" />
-          <select id="q-scope-select" class="q-scope-select">
-            <option value="all">dans tous les champs</option>
-            <option value="title_s">dans le titre</option>
-            <option value="abstract_s">dans le résumé</option>
-            <option value="keyword_s">dans les mots-clés</option>
+          <select id="q-mode-select" class="q-scope-select">
+            <option value="all_words">tous les mots</option>
+            <option value="any_word">au moins un des mots</option>
+            <option value="phrase">expression exacte</option>
           </select>
         </div>
-        <div class="q-hint">Vide → <code style="color:var(--accent)">q=*</code> · tous les documents du périmètre</div>
+        <div class="q-scopes">
+          <span class="q-scopes-label">Chercher dans :</span>
+          <label class="fl-checkbox-label"><input type="checkbox" name="q-scope" value="title_t" /> Titre</label>
+          <label class="fl-checkbox-label"><input type="checkbox" name="q-scope" value="abstract_t" /> Résumé</label>
+          <label class="fl-checkbox-label"><input type="checkbox" name="q-scope" value="keyword_t" /> Mots-clés</label>
+          <label class="fl-checkbox-label"><input type="checkbox" name="q-scope" value="fulltext_t" /> Texte intégral</label>
+        </div>
+        <div class="q-hint">Aucune case cochée → recherche dans le champ par défaut de HAL · Vide → <code style="color:var(--accent)">q=*:*</code></div>
       </div>
     </div>
 

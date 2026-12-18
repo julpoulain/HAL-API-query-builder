@@ -17,7 +17,9 @@ let appMode = "search";
 
 // Bloc 1 — Recherche textuelle (q)
 let qText  = "";
-let qScope = "all"; // "all" | "title_s" | "abstract_s" | "keyword_s"
+let qScopes = [];            // vide = champ par défaut de HAL
+let qMode   = "all_words";   // "all_words" | "any_word" | "phrase"
+function qOpts() { return { scopes: qScopes, mode: qMode }; }
 
 // Bloc 2 — Périmètre (fq)
 let fqGroups = [];
@@ -399,8 +401,8 @@ function updatePreview() {
       fl:        buildFl(),
     };
     const facets = { fields: displayState.facetFields, pivots: displayState.facetPivots, sort: displayState.facetSort, limit: displayState.facetLimit };
-    readable = buildHALUrlReadable(baseUrl, qText, qScope, fqGroups, params, facets);
-    encoded  = buildHALUrl(baseUrl, qText, qScope, fqGroups, params, facets);
+    readable = buildHALUrlReadable(baseUrl, qText, qOpts(), fqGroups, params, facets);
+    encoded  = buildHALUrl(baseUrl, qText, qOpts(), fqGroups, params, facets);
   }
 
   document.getElementById("url-output").textContent = readable;
@@ -423,7 +425,7 @@ function copyUrl() {
     const id = docId.trim();
     url = id ? `${baseUrl.trim().replace(/\/$/, "")}/?q=docid:${encodeURIComponent(id)}&fl=*` : "";
   } else {
-    url = buildHALUrl(baseUrl, qText, qScope, fqGroups, params, facets);
+    url = buildHALUrl(baseUrl, qText, qOpts(), fqGroups, params, facets);
   }
   if (!url || url === "#") return;
   navigator.clipboard.writeText(url).then(() => {
@@ -437,14 +439,15 @@ function copyUrl() {
 
 function resetAll() {
   appMode      = "search";
-  qText        = ""; qScope = "all";
+  qText = ""; qScopes = []; qMode = "all_words";
   fqGroups     = [];
   displayState = { flMode: "count", flPicked: [], rows: "0", countOnly: true, start: "0", wt: "json", indent: true, sortField: "", sortDir: "desc", facetFields: [], facetSort: "", facetLimit: "", facetPivots: [] };
   docId        = "";
 
   document.getElementById("mode-search").checked   = true;
   document.getElementById("q-text-input").value    = "";
-  document.getElementById("q-scope-select").value  = "all";
+  document.querySelectorAll('input[name="q-scope"]').forEach(c => c.checked = false);
+  document.getElementById("q-mode-select").value = "all_words";
   document.getElementById("start-input").value     = "0";
   document.getElementById("wt-select").value       = "json";
   document.getElementById("indent-check").checked  = true;
@@ -599,7 +602,13 @@ themeBtn.onclick = () => {
 
   // Bloc 1 — recherche textuelle
   document.getElementById("q-text-input").oninput  = e => { qText  = e.target.value; updatePreview(); };
-  document.getElementById("q-scope-select").onchange = e => { qScope = e.target.value; updatePreview(); };
+  document.querySelectorAll('input[name="q-scope"]').forEach(cb => {
+  cb.onchange = () => {
+    qScopes = [...document.querySelectorAll('input[name="q-scope"]:checked')].map(c => c.value);
+    updatePreview();
+  };
+});
+document.getElementById("q-mode-select").onchange = e => { qMode = e.target.value; updatePreview(); };
 
   // Bloc 2 — ajouter un filtre
   document.getElementById("add-fq-btn").onclick = () => { fqGroups.push(createGroup("AND")); render(); };

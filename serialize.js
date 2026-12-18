@@ -78,24 +78,32 @@ function serializeNode(node) {
 
 // ─── Sérialisation recherche textuelle libre (q=) ────────────────────────────
 
-// fieldScope : "all" | "title_s" | "abstract_s" | "keyword_s"
-function serializeFreetextQ(text, fieldScope) {
+// scopes : tableau de champs ("title_t", ...) ; vide = champ par défaut de HAL
+// mode   : "all_words" | "any_word" | "phrase"
+function serializeFreetextQ(text, scopes, mode) {
   const t = text.trim();
   if (!t) return "*:*";
 
-  // Plusieurs mots → on les entoure de parenthèses pour le champ
-  const val = t.includes(" ") ? `(${t})` : t;
+  let val;
+  if (mode === "phrase") {
+    val = `"${t.replace(/["\\]/g, "\\$&")}"`;
+  } else {
+    const words = t.split(/\s+/).map(escapeString);
+    const op = mode === "any_word" ? "OR" : "AND";
+    val = words.length > 1 ? `(${words.join(` ${op} `)})` : words[0];
+  }
 
-  if (fieldScope === "all") return val;
-  return `${fieldScope}:${val}`;
+  if (!scopes || !scopes.length) return val;
+  const parts = scopes.map(s => `${s}:${val}`);
+  return parts.length > 1 ? `(${parts.join(" OR ")})` : parts[0];
 }
 
 // ─── Construction de l'URL complète ──────────────────────────────────────────
 
-function buildHALUrl(baseUrl, qText, qScope, fqGroups, params, facets,) {
+function buildHALUrl(baseUrl, qText, qOpts, fqGroups, params, facets,) {
   const parts = [];
 
-  parts.push(`q=${encodeURIComponent(serializeFreetextQ(qText, qScope))}`);
+  parts.push(`q=${encodeURIComponent(serializeFreetextQ(qText, qOpts.scopes, qOpts.mode))}`);
 
   fqGroups.forEach(fqGroup => {
     const fq = serializeNode(fqGroup).trim();
